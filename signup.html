@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>Sign Up - Learning City</title>
+  <link rel="stylesheet" href="./style.css" />
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js"></script>
+  <script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js"></script>
+</head>
+
+<body>
+  <div class="auth-page">
+    <div class="form-container">
+      <h2>Sign Up</h2>
+      <input type="text" id="name" placeholder="Name" />
+      <input type="email" id="email" placeholder="Email" />
+      <input type="password" id="password" placeholder="Password" />
+      <button id="signupBtn">Sign Up</button>
+      <p>Already have an account? <a href="login.html">Login</a></p>
+      <p id="errorMsg" style="color:red;"></p>
+    </div>
+  </div>
+
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSyCCrz4WryU839eUpRQ_EiDOM6BZw9P-13Q",
+      authDomain: "learnhub-b6a37.firebaseapp.com",
+      projectId: "learnhub-b6a37",
+      appId: "1:162694966899:web:9c8a992e7af6a530694406"
+    };
+    firebase.initializeApp(firebaseConfig);
+    const auth = firebase.auth();
+
+    document.getElementById("signupBtn").addEventListener("click", () => {
+      const name = document.getElementById("name").value.trim();
+      const email = document.getElementById("email").value.trim();
+      const password = document.getElementById("password").value.trim();
+      const errorMsg = document.getElementById("errorMsg");
+      errorMsg.textContent = "";
+
+      if (!name || !email || !password) {
+        errorMsg.textContent = "Please fill in all fields.";
+        return;
+      }
+
+      auth.createUserWithEmailAndPassword(email, password)
+        .then(userCredential => {
+          // Save the user's name (not just email)
+          localStorage.setItem("userName", name);
+          window.location.href = "dashboard.html";
+        })
+        .catch(error => {
+          errorMsg.textContent = error.message;
+        });
+    });
+  </script>
+</body>
+
+</html>

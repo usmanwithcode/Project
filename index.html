@@ -1,0 +1,54 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Learning City | Home</title>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.0/css/all.min.css">
+  <link href="https://fonts.googleapis.com/css2?family=Poppins:wght@300;600&display=swap" rel="stylesheet">
+</head>
+
+<body>
+  <header>
+    <div class="logo">LearnHub</div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="courses.html">Courses</a>
+      <a href="login.html">Login</a>
+      <a href="signup.html">Sign Up</a>
+      <button onclick="logout()" style="margin-left:20px;">Logout</button>
+    </nav>
+  </header>
+
+  <section class="hero">
+    <h1>Learn Anytime, Anywhere</h1>
+    <p>Join thousands of learners around the world!</p>
+    <a href="./signup.html" class="btn">Get Started</a>
+  </section>
+
+  <footer>
+    <p>© 2025 LearnHub. All rights reserved.</p>
+  </footer>
+  <script>
+    const firebaseConfig = {
+      apiKey: "AIzaSy...",
+      authDomain: "learnhub-xxxxx.firebaseapp.com",
+      projectId: "learnhub-xxxxx",
+      storageBucket: "learnhub-xxxxx.appspot.com",
+      messagingSenderId: "1234567890",
+      appId: "1:1234567890:web:abcd1234efgh5678"
+    };
+ function logout() {
+  // Clear user session or token (example for localStorage)
+  localStorage.removeItem('userToken');
+
+  // Optionally, redirect to login or homepage
+  window.location.href = 'login.html'; // change this to your actual login page
+}
+
+  </script>
+</body>
+
+</html>

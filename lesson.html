@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0"/>
+  <title>Learning City - Lesson</title>
+  <link rel="stylesheet" href="./style.css" >
+  
+
+</head>
+<body>
+
+  <header>
+    <div class="logo">Learning City</div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="courses.html">Courses</a>
+    </nav>
+  </header>
+
+  <div class="main-container">
+    <!-- Video Section -->
+    <div class="video-section">
+      <h2 id="video-title">Loading...</h2>
+      <video id="main-video" controls autoplay unmuted>
+        <source src="" type="video/mp4">
+        Your browser does not support video.
+      </video>
+    </div>
+
+    <!-- Playlist Section -->
+    <div class="playlist-section">
+      <div class="playlist-title">Playlist</div>
+      <div id="playlist-container">
+        <!-- JS will populate -->
+      </div>
+    </div>
+  </div>
+
+  <script>
+   const allCourses = {
+  html: [
+    {
+      title: "HTML Basics",
+      duration: "8:30",
+      thumbnail: "thumbnails/html1.jpg",
+      source: "videos/html1.mp4"
+    },
+    {
+      title: "HTML Tags & Elements",
+      duration: "17:55",
+      thumbnail: "thumbnails/html2.jpg",
+      source: "videos/html2.mp4"
+    }
+  ],
+  js: [
+    {
+      title: "JavaScript Start",
+      duration: "18:00",
+      thumbnail: "thumbnails/js1.jpg",
+      source: "videos/js1.mp4"
+    },
+    {
+      title: "JavaScript Functions",
+      duration: "20:10",
+      thumbnail: "thumbnails/js2.jpg",
+      source: "videos/js2.mp4"
+    }
+  ],
+  python: [
+    {
+      title: "Python Intro",
+      duration: "12:30",
+      thumbnail: "thumbnails/python1.jpg",
+      source: "videos/python1.mp4"
+    },
+    {
+      title: "Python Variables",
+      duration: "15:20",
+      thumbnail: "thumbnails/python2.jpg",
+      source: "videos/python2.mp4"
+    }
+  ],
+  ai: [
+    {
+      title: "AI Introduction",
+      duration: "8:30",
+      thumbnail: "thumbnails/ai1.jpg",
+      source: "videos/ai1.mp4"
+    },
+    {
+      title: "AI Advanced",
+      duration: "15:42",
+      thumbnail: "thumbnails/ai2.jpg",
+      source: "videos/ai2.mp4"
+    }
+  ],
+  datasci: [
+    {
+      title: "Intro to Data Science",
+      duration: "10:00",
+      thumbnail: "thumbnails/data1.jpg",
+      source: "videos/data1.mp4"
+    },
+    {
+      title: "Data Cleaning",
+      duration: "14:25",
+      thumbnail: "thumbnails/data2.jpg",
+      source: "videos/data2.mp4"
+    }
+  ],
+  cpp: [
+    {
+      title: "C++ Basics",
+      duration: "9:15",
+      thumbnail: "thumbnails/cpp1.jpg",
+      source: "videos/cpp1.mp4"
+    },
+    {
+      title: "C++ Loops",
+      duration: "13:50",
+      thumbnail: "thumbnails/cpp2.jpg",
+      source: "videos/cpp2.mp4"
+    }
+  ]
+};
+
+
+    const params = new URLSearchParams(window.location.search);
+    const course = params.get("course") || "html";
+    const playlist = allCourses[course];
+
+    const playlistContainer = document.getElementById("playlist-container");
+    const mainVideo = document.getElementById("main-video");
+    const videoTitle = document.getElementById("video-title");
+
+    if (!playlist) {
+      videoTitle.textContent = "Course not found.";
+      mainVideo.style.display = "none";
+      playlistContainer.innerHTML = "<p style='color:white;'>Invalid course selected.</p>";
+    } else {
+      // Load first video
+      mainVideo.querySelector("source").src = playlist[0].source;
+      mainVideo.load();
+      videoTitle.textContent = playlist[0].title;
+
+      playlist.forEach((video, index) => {
+        const item = document.createElement("div");
+        item.classList.add("playlist-item");
+        if (index === 0) item.classList.add("active");
+
+        item.innerHTML = `
+          <img src="${video.thumbnail}" alt="Thumbnail">
+          <div class="info">
+            <h4>${video.title}</h4>
+            <span>${video.duration}</span>
+          </div>
+        `;
+
+        item.addEventListener("click", () => {
+          document.querySelectorAll(".playlist-item").forEach(el => el.classList.remove("active"));
+          item.classList.add("active");
+
+          mainVideo.querySelector("source").src = video.source;
+          videoTitle.textContent = video.title;
+          mainVideo.load();
+          mainVideo.play();
+        });
+
+        playlistContainer.appendChild(item);
+      });
+    }
+  </script>
+</body>
+</html>

@@ -1,0 +1,94 @@
+<!-- dashboard.html -->
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>Learning City - Dashboard</title>
+  <link rel="stylesheet" href="./style.css">
+  
+</head>
+
+<body>
+  <header>
+    <div class="logo">Learning City</div>
+    <nav>
+      <a href="index.html">Home</a>
+      <a href="courses.html">Courses</a>
+    </nav>
+  </header>
+
+  <div class="container">
+    <h2 id="welcome">Welcome!</h2>
+    <p>You are enrolled in <span id="courseCount"></span> courses:</p>
+    <div id="courseList"></div>
+  <!-- Load Firebase Auth -->
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-app.js"></script>
+<script src="https://www.gstatic.com/firebasejs/10.12.0/firebase-auth.js"></script>
+
+<!-- Initialize Firebase -->
+<script>
+  const firebaseConfig = {
+    apiKey: "AIzaSyCCrz4WryU839eUpRQ_EiDOM6BZw9P-13Q",
+    authDomain: "learnhub-b6a37.firebaseapp.com",
+    projectId: "learnhub-b6a37",
+    appId: "1:162694966899:web:9c8a992e7af6a530694406"
+  };
+
+  firebase.initializeApp(firebaseConfig);
+</script>
+
+<!-- Your Dashboard Logic -->
+<script>
+  firebase.auth().onAuthStateChanged(user => {
+    if (!user) {
+      window.location.href = "login.html";
+    } else {
+      const userName = localStorage.getItem("userName") || user.email;
+      document.getElementById("welcome").textContent = `Welcome, ${userName}!`;
+
+      // Default courses
+      const defaultCourses = [
+        { id: "html", title: "HTML & CSS Basics", totalVideos: 10 },
+        { id: "js", title: "JavaScript Essentials", totalVideos: 8 },
+        { id: "python", title: "Python for Beginners", totalVideos: 12 }
+      ];
+
+      // Load saved progress
+      const savedProgress = JSON.parse(localStorage.getItem("userProgress_" + userName)) || {};
+
+      const userCourses = defaultCourses.map(course => {
+        const watched = savedProgress[course.id] || 0;
+        return { ...course, watchedVideos: watched };
+      });
+
+      const courseList = document.getElementById("courseList");
+      document.getElementById("courseCount").textContent = userCourses.length;
+
+      userCourses.forEach(course => {
+        const percent = Math.round((course.watchedVideos / course.totalVideos) * 100);
+
+        const div = document.createElement("div");
+        div.className = "course";
+
+        div.innerHTML = `
+          <strong>${course.title}</strong>
+          <div class="progress-bar">
+            <div class="progress" style="width:${percent}%"></div>
+          </div>
+          <small>${percent}% complete (${course.watchedVideos}/${course.totalVideos} videos)</small>
+        `;
+
+        courseList.appendChild(div);
+      });
+    }
+  });
+</script>
+</div>
+
+  
+
+</body>
+
+</html>
